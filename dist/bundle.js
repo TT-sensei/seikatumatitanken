@@ -15815,6 +15815,194 @@
     return { x: nx, y: ny };
   }
 
+  // src/engine/pathfind.ts
+  var gridCache = /* @__PURE__ */ new WeakMap();
+  function standable(map, colliders, px3, py) {
+    return !isBoxBlocked(px3, py - 6, 14, 10, map, colliders);
+  }
+  function buildGrid(map, colliders) {
+    const cached = gridCache.get(map);
+    if (cached && cached.colliders === colliders) return cached.grid;
+    const grid = new Uint8Array(map.cols * map.rows);
+    for (let ty = 0; ty < map.rows; ty++) {
+      for (let tx = 0; tx < map.cols; tx++) {
+        const cx = tx * TILE_SIZE + TILE_SIZE / 2;
+        const cy = ty * TILE_SIZE + TILE_SIZE / 2;
+        grid[ty * map.cols + tx] = standable(map, colliders, cx, cy) ? 1 : 0;
+      }
+    }
+    gridCache.set(map, { colliders, grid });
+    return grid;
+  }
+  function nearestStandableTile(grid, cols, rows, tx, ty, maxRing) {
+    if (tx >= 0 && ty >= 0 && tx < cols && ty < rows && grid[ty * cols + tx]) {
+      return { tx, ty };
+    }
+    for (let r = 1; r <= maxRing; r++) {
+      let best = null;
+      let bestD = Infinity;
+      for (let dy = -r; dy <= r; dy++) {
+        for (let dx = -r; dx <= r; dx++) {
+          if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+          const nx = tx + dx;
+          const ny = ty + dy;
+          if (nx < 0 || ny < 0 || nx >= cols || ny >= rows) continue;
+          if (!grid[ny * cols + nx]) continue;
+          const d = dx * dx + dy * dy;
+          if (d < bestD) {
+            bestD = d;
+            best = { tx: nx, ty: ny };
+          }
+        }
+      }
+      if (best) return best;
+    }
+    return null;
+  }
+  function findTapPath(map, colliders, sx, sy, dx, dy) {
+    const grid = buildGrid(map, colliders);
+    const cols = map.cols;
+    const rows = map.rows;
+    const startTile = nearestStandableTile(
+      grid,
+      cols,
+      rows,
+      Math.floor(sx / TILE_SIZE),
+      Math.floor(sy / TILE_SIZE),
+      3
+    );
+    const goalTile = nearestStandableTile(
+      grid,
+      cols,
+      rows,
+      Math.floor(dx / TILE_SIZE),
+      Math.floor(dy / TILE_SIZE),
+      6
+    );
+    if (!startTile || !goalTile) return null;
+    const goalPointStandable = standable(map, colliders, dx, dy);
+    const goalCenter = {
+      x: goalTile.tx * TILE_SIZE + TILE_SIZE / 2,
+      y: goalTile.ty * TILE_SIZE + TILE_SIZE / 2
+    };
+    if (startTile.tx === goalTile.tx && startTile.ty === goalTile.ty) {
+      return [goalPointStandable ? { x: dx, y: dy } : goalCenter];
+    }
+    const total = cols * rows;
+    const startIdx = startTile.ty * cols + startTile.tx;
+    const goalIdx = goalTile.ty * cols + goalTile.tx;
+    const gScore = new Float64Array(total).fill(Infinity);
+    const fScore = new Float64Array(total).fill(Infinity);
+    const cameFrom = new Int32Array(total).fill(-1);
+    const closed = new Uint8Array(total);
+    const heuristic = (idx) => {
+      const x = idx % cols;
+      const y = Math.floor(idx / cols);
+      return Math.abs(x - goalTile.tx) + Math.abs(y - goalTile.ty);
+    };
+    const heap = [];
+    const heapPush = (idx) => {
+      heap.push(idx);
+      let i = heap.length - 1;
+      while (i > 0) {
+        const p = i - 1 >> 1;
+        if (fScore[heap[p]] <= fScore[heap[i]]) break;
+        const tmp = heap[p];
+        heap[p] = heap[i];
+        heap[i] = tmp;
+        i = p;
+      }
+    };
+    const heapPop = () => {
+      const top = heap[0];
+      const last = heap.pop();
+      if (heap.length > 0) {
+        heap[0] = last;
+        let i = 0;
+        for (; ; ) {
+          const l = 2 * i + 1;
+          const r = l + 1;
+          let m = i;
+          if (l < heap.length && fScore[heap[l]] < fScore[heap[m]]) m = l;
+          if (r < heap.length && fScore[heap[r]] < fScore[heap[m]]) m = r;
+          if (m === i) break;
+          const tmp = heap[m];
+          heap[m] = heap[i];
+          heap[i] = tmp;
+          i = m;
+        }
+      }
+      return top;
+    };
+    gScore[startIdx] = 0;
+    fScore[startIdx] = heuristic(startIdx);
+    heapPush(startIdx);
+    const DIRS = [
+      [1, 0],
+      [-1, 0],
+      [0, 1],
+      [0, -1]
+    ];
+    let found = false;
+    while (heap.length > 0) {
+      const cur2 = heapPop();
+      if (closed[cur2]) continue;
+      closed[cur2] = 1;
+      if (cur2 === goalIdx) {
+        found = true;
+        break;
+      }
+      const cx = cur2 % cols;
+      const cy = Math.floor(cur2 / cols);
+      for (const [ddx, ddy] of DIRS) {
+        const nx = cx + ddx;
+        const ny = cy + ddy;
+        if (nx < 0 || ny < 0 || nx >= cols || ny >= rows) continue;
+        const nIdx = ny * cols + nx;
+        if (!grid[nIdx] || closed[nIdx]) continue;
+        const ng = gScore[cur2] + 1;
+        if (ng < gScore[nIdx]) {
+          gScore[nIdx] = ng;
+          fScore[nIdx] = ng + heuristic(nIdx);
+          cameFrom[nIdx] = cur2;
+          heapPush(nIdx);
+        }
+      }
+    }
+    if (!found) return null;
+    const tiles = [];
+    let cur = goalIdx;
+    for (; ; ) {
+      tiles.push({ tx: cur % cols, ty: Math.floor(cur / cols) });
+      if (cur === startIdx) break;
+      cur = cameFrom[cur];
+      if (cur < 0) return null;
+    }
+    tiles.reverse();
+    const pts = [];
+    pts.push({
+      x: tiles[0].tx * TILE_SIZE + TILE_SIZE / 2,
+      y: tiles[0].ty * TILE_SIZE + TILE_SIZE / 2
+    });
+    for (let i = 1; i < tiles.length; i++) {
+      const prev = tiles[i - 1];
+      const t = tiles[i];
+      const next = tiles[i + 1];
+      const isLast = i === tiles.length - 1;
+      const dirChanges = next ? Math.sign(next.tx - t.tx) !== Math.sign(t.tx - prev.tx) || Math.sign(next.ty - t.ty) !== Math.sign(t.ty - prev.ty) : false;
+      if (isLast || dirChanges) {
+        pts.push({
+          x: t.tx * TILE_SIZE + TILE_SIZE / 2,
+          y: t.ty * TILE_SIZE + TILE_SIZE / 2
+        });
+      }
+    }
+    if (goalPointStandable) {
+      pts[pts.length - 1] = { x: dx, y: dy };
+    }
+    return pts.length > 0 ? pts : null;
+  }
+
   // src/engine/propImages.ts
   var PROP_PNG_KEYS = [
     "acorn_tree",
@@ -16143,7 +16331,7 @@
     { label: "🏠 げんかん（でいりぐち）", tx: 13.5, ty: 12.5 },
     { label: "🛏️ こどもべや・しんしつ", tx: 21, ty: 12.5 }
   ];
-  function drawWorld(ctx2, cam, map, mapId, portals, assets, charImages2, characters, townspeople, discoveries, discovered, nearby, particles2, speechBubble2, elapsedSec2, timeMinutes, propImages2 = {}, weather = "sunny", season = "spring") {
+  function drawWorld(ctx2, cam, map, mapId, portals, assets, charImages2, characters, townspeople, discoveries, discovered, nearby, particles2, speechBubble2, elapsedSec2, timeMinutes, propImages2 = {}, weather = "sunny", season = "spring", tapMarker = null) {
     const startCol = Math.max(0, Math.floor(cam.x / TILE_SIZE) - 1);
     const endCol = Math.min(map.cols - 1, Math.ceil((cam.x + cam.viewW) / TILE_SIZE) + 1);
     const startRow = Math.max(0, Math.floor(cam.y / TILE_SIZE) - 1);
@@ -16942,6 +17130,25 @@
       ctx2.textAlign = "center";
       ctx2.textBaseline = "middle";
       ctx2.fillText(badge, mx, my + 1);
+      ctx2.restore();
+    }
+    if (tapMarker) {
+      const pulse = 1 + Math.sin(elapsedSec2 * 6) * 0.16;
+      ctx2.save();
+      ctx2.strokeStyle = "#ffffff";
+      ctx2.lineWidth = 5;
+      ctx2.beginPath();
+      ctx2.arc(tapMarker.x, tapMarker.y, 13 * pulse, 0, Math.PI * 2);
+      ctx2.stroke();
+      ctx2.strokeStyle = "#2b7de9";
+      ctx2.lineWidth = 3;
+      ctx2.beginPath();
+      ctx2.arc(tapMarker.x, tapMarker.y, 13 * pulse, 0, Math.PI * 2);
+      ctx2.stroke();
+      ctx2.fillStyle = "#2b7de9";
+      ctx2.beginPath();
+      ctx2.arc(tapMarker.x, tapMarker.y, 4.5, 0, Math.PI * 2);
+      ctx2.fill();
       ctx2.restore();
     }
     for (const p of particles2) {
@@ -26034,7 +26241,11 @@ ${m}` : m;
       `);
       }
       this.promptEl.classList.remove("is-hidden");
-      document.getElementById("btn-context-action")?.addEventListener("click", () => {
+      document.getElementById("btn-context-action")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        this.callbacks.onAction();
+      });
+      this.promptEl.querySelector(".prompt-card")?.addEventListener("click", () => {
         this.callbacks.onAction();
       });
     }
@@ -27192,6 +27403,7 @@ ${m}` : m;
   var playerVy = 0;
   var currentArea = getAreaAtWorld(save.playerX, save.playerY);
   var speechBubble = null;
+  var tapMove = null;
   var particles = [];
   var npcDialogueIndex = {
     riku: 0,
@@ -28049,7 +28261,34 @@ ${m}` : m;
       }
     }
     if (modal === "none") {
-      const { ix, iy } = readMovementInput();
+      let { ix, iy } = readMovementInput();
+      if (ix !== 0 || iy !== 0) {
+        tapMove = null;
+      } else if (tapMove) {
+        if (tapMove.mapId !== save.currentMap) {
+          tapMove = null;
+        } else {
+          const wp = tapMove.path[tapMove.index];
+          const wdx = wp.x - save.playerX;
+          const wdy = wp.y - save.playerY;
+          const wdist = Math.hypot(wdx, wdy);
+          if (wdist < 9) {
+            tapMove.index += 1;
+            if (tapMove.index >= tapMove.path.length) tapMove = null;
+          } else {
+            ix = wdx / wdist;
+            iy = wdy / wdist;
+            if (Math.hypot(save.playerX - tapMove.lastX, save.playerY - tapMove.lastY) < 0.4) {
+              tapMove.stillTime += dt;
+              if (tapMove.stillTime > 1.2) tapMove = null;
+            } else {
+              tapMove.stillTime = 0;
+            }
+            tapMove.lastX = save.playerX;
+            tapMove.lastY = save.playerY;
+          }
+        }
+      }
       playerVx = ix * MOVE_SPEED;
       playerVy = iy * MOVE_SPEED;
       playerMoving = ix !== 0 || iy !== 0;
@@ -28091,6 +28330,7 @@ ${m}` : m;
       playerMoving = false;
       playerVx = 0;
       playerVy = 0;
+      tapMove = null;
     }
     camera.follow(save.playerX, save.playerY, dt);
   }
@@ -28148,7 +28388,8 @@ ${m}` : m;
       save.timeMinutes,
       propImages,
       save.weather,
-      save.season
+      save.season,
+      tapMove ? tapMove.path[tapMove.path.length - 1] : null
     );
     if (window.game) {
       const discCount = Object.keys(save.discovered).length;
@@ -28188,6 +28429,46 @@ ${m}` : m;
     syncAudioEnvironment();
   }
   window.addEventListener("pointerdown", handleFirstAudioGesture, { capture: true, passive: true });
+  function getNearbyMarkerPos(nearby) {
+    if (nearby.kind === "discovery") {
+      return { x: nearby.discovery.tx * TILE_SIZE + 24, y: nearby.discovery.ty * TILE_SIZE - 14 };
+    }
+    if (nearby.kind === "portal") {
+      return { x: nearby.portal.tx * TILE_SIZE + 24, y: nearby.portal.ty * TILE_SIZE - 18 };
+    }
+    if (nearby.kind === "townsperson") {
+      return { x: nearby.townsperson.tx * TILE_SIZE + 24, y: nearby.townsperson.ty * TILE_SIZE - 78 };
+    }
+    const pos = getNpcPosition(nearby.characterId);
+    return { x: pos.x, y: pos.y - 110 };
+  }
+  canvas.addEventListener("pointerdown", (e) => {
+    if (screen !== "playing" || modal !== "none") return;
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    const wx = camera.x + (e.clientX - rect.left) / rect.width * camera.viewW;
+    const wy = camera.y + (e.clientY - rect.top) / rect.height * camera.viewH;
+    const nearby = findNearbyTarget();
+    if (nearby && !speechBubble) {
+      const mp = getNearbyMarkerPos(nearby);
+      if (Math.hypot(wx - mp.x, wy - mp.y) <= 44) {
+        tapMove = null;
+        triggerAction();
+        return;
+      }
+    }
+    const path = findTapPath(getActiveMap(), getActiveColliders(), save.playerX, save.playerY, wx, wy);
+    if (path && path.length > 0) {
+      tapMove = {
+        path,
+        index: 0,
+        mapId: save.currentMap,
+        stillTime: 0,
+        lastX: save.playerX,
+        lastY: save.playerY
+      };
+    }
+  });
   window.addEventListener("touchstart", handleFirstAudioGesture, { capture: true, passive: true });
   window.addEventListener("keydown", (e) => {
     handleFirstAudioGesture();

@@ -289,6 +289,7 @@ rt {
   display: flex;
   align-items: center;
   gap: 14px;
+  cursor: pointer;
   background: rgba(255, 252, 244, 0.96);
   border: 3px solid var(--accent);
   border-radius: 18px;

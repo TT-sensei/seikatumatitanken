@@ -16,6 +16,7 @@ import { BREAD_MENU, TOWNSPEOPLE } from './data/townspeople';
 import { buildTownMap, getAreaAtWorld, TILE_SIZE, type TownMapData } from './data/townMap';
 import { Camera } from './engine/camera';
 import { buildPropColliders, moveWithCollision } from './engine/collision';
+import { findTapPath } from './engine/pathfind';
 import {
   drawWorld,
   type CharacterRenderState,
@@ -98,6 +99,16 @@ let playerVx = 0;
 let playerVy = 0;
 let currentArea: AreaId = getAreaAtWorld(save.playerX, save.playerY);
 let speechBubble: SpeechBubbleState | null = null;
+
+interface TapMoveState {
+  path: { x: number; y: number }[];
+  index: number;
+  mapId: MapId;
+  stillTime: number;
+  lastX: number;
+  lastY: number;
+}
+let tapMove: TapMoveState | null = null;
 const particles: Particle[] = [];
 const npcDialogueIndex: Record<CharacterId, number> = {
   riku: 0,
@@ -1033,7 +1044,35 @@ function stepGame(dt: number): void {
   }
 
   if (modal === 'none') {
-    const { ix, iy } = readMovementInput();
+    let { ix, iy } = readMovementInput();
+    if (ix !== 0 || iy !== 0) {
+      // Manual input always wins over tap-to-move.
+      tapMove = null;
+    } else if (tapMove) {
+      if (tapMove.mapId !== save.currentMap) {
+        tapMove = null;
+      } else {
+        const wp = tapMove.path[tapMove.index];
+        const wdx = wp.x - save.playerX;
+        const wdy = wp.y - save.playerY;
+        const wdist = Math.hypot(wdx, wdy);
+        if (wdist < 9) {
+          tapMove.index += 1;
+          if (tapMove.index >= tapMove.path.length) tapMove = null;
+        } else {
+          ix = wdx / wdist;
+          iy = wdy / wdist;
+          if (Math.hypot(save.playerX - tapMove.lastX, save.playerY - tapMove.lastY) < 0.4) {
+            tapMove.stillTime += dt;
+            if (tapMove.stillTime > 1.2) tapMove = null;
+          } else {
+            tapMove.stillTime = 0;
+          }
+          tapMove.lastX = save.playerX;
+          tapMove.lastY = save.playerY;
+        }
+      }
+    }
     playerVx = ix * MOVE_SPEED;
     playerVy = iy * MOVE_SPEED;
     playerMoving = ix !== 0 || iy !== 0;
@@ -1079,6 +1118,7 @@ function stepGame(dt: number): void {
     playerMoving = false;
     playerVx = 0;
     playerVy = 0;
+    tapMove = null;
   }
 
   camera.follow(save.playerX, save.playerY, dt);
@@ -1149,6 +1189,7 @@ function renderFrame(): void {
     propImages,
     save.weather,
     save.season,
+    tapMove ? tapMove.path[tapMove.path.length - 1] : null,
   );
 
   // Sync window.game.state
@@ -1192,6 +1233,54 @@ function handleFirstAudioGesture(): void {
 }
 
 window.addEventListener('pointerdown', handleFirstAudioGesture, { capture: true, passive: true });
+
+// World position of the floating prompt bubble for a nearby target.
+// Mirrors the marker positions drawn in renderer.ts.
+function getNearbyMarkerPos(nearby: NearbyTarget): { x: number; y: number } {
+  if (nearby.kind === 'discovery') {
+    return { x: nearby.discovery.tx * TILE_SIZE + 24, y: nearby.discovery.ty * TILE_SIZE - 14 };
+  }
+  if (nearby.kind === 'portal') {
+    return { x: nearby.portal.tx * TILE_SIZE + 24, y: nearby.portal.ty * TILE_SIZE - 18 };
+  }
+  if (nearby.kind === 'townsperson') {
+    return { x: nearby.townsperson.tx * TILE_SIZE + 24, y: nearby.townsperson.ty * TILE_SIZE - 78 };
+  }
+  const pos = getNpcPosition(nearby.characterId);
+  return { x: pos.x, y: pos.y - 110 };
+}
+
+// Tap-to-move: tapping the map walks there (pathfinding around obstacles);
+// tapping the floating prompt bubble opens it, just like the action button.
+canvas.addEventListener('pointerdown', (e) => {
+  if (screen !== 'playing' || modal !== 'none') return;
+  const rect = canvas.getBoundingClientRect();
+  if (rect.width <= 0 || rect.height <= 0) return;
+  const wx = camera.x + ((e.clientX - rect.left) / rect.width) * camera.viewW;
+  const wy = camera.y + ((e.clientY - rect.top) / rect.height) * camera.viewH;
+
+  const nearby = findNearbyTarget();
+  if (nearby && !speechBubble) {
+    const mp = getNearbyMarkerPos(nearby);
+    if (Math.hypot(wx - mp.x, wy - mp.y) <= 44) {
+      tapMove = null;
+      triggerAction();
+      return;
+    }
+  }
+
+  const path = findTapPath(getActiveMap(), getActiveColliders(), save.playerX, save.playerY, wx, wy);
+  if (path && path.length > 0) {
+    tapMove = {
+      path,
+      index: 0,
+      mapId: save.currentMap,
+      stillTime: 0,
+      lastX: save.playerX,
+      lastY: save.playerY,
+    };
+  }
+});
 window.addEventListener('touchstart', handleFirstAudioGesture, { capture: true, passive: true });
 
 window.addEventListener('keydown', (e) => {

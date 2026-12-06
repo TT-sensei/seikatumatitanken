@@ -199,6 +199,7 @@ export function drawWorld(
   propImages: Record<string, HTMLImageElement> = {},
   weather: WeatherKind = 'sunny',
   season: SeasonKind = 'spring',
+  tapMarker: { x: number; y: number } | null = null,
 ): void {
   const startCol = Math.max(0, Math.floor(cam.x / TILE_SIZE) - 1);
   const endCol = Math.min(map.cols - 1, Math.ceil((cam.x + cam.viewW) / TILE_SIZE) + 1);
@@ -1082,6 +1083,27 @@ export function drawWorld(
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(badge, mx, my + 1);
+    ctx.restore();
+  }
+
+  // 3b. Tap-to-move destination marker (pulsing ring)
+  if (tapMarker) {
+    const pulse = 1 + Math.sin(elapsedSec * 6) * 0.16;
+    ctx.save();
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.arc(tapMarker.x, tapMarker.y, 13 * pulse, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.strokeStyle = '#2b7de9';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(tapMarker.x, tapMarker.y, 13 * pulse, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.fillStyle = '#2b7de9';
+    ctx.beginPath();
+    ctx.arc(tapMarker.x, tapMarker.y, 4.5, 0, Math.PI * 2);
+    ctx.fill();
     ctx.restore();
   }
 

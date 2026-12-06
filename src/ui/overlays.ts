@@ -670,7 +670,12 @@ export class GameOverlays {
     }
 
     this.promptEl.classList.remove('is-hidden');
-    document.getElementById('btn-context-action')?.addEventListener('click', () => {
+    document.getElementById('btn-context-action')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      this.callbacks.onAction();
+    });
+    // The whole prompt card is tappable, not just its small button.
+    this.promptEl.querySelector('.prompt-card')?.addEventListener('click', () => {
       this.callbacks.onAction();
     });
   }

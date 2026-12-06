@@ -76,3 +76,4 @@ esbuild src/main.ts --bundle --format=iife --charset=utf8 --outfile=dist/bundle.
 - 音（BGM・効果音）はWeb Audioでその場で合成して鳴らします。音声ファイルは使いません
 - フォントは `assets/fonts/` に自前で配置しています（Varela Round / Silkscreen、ともにSIL Open Font License 1.1。ライセンス文は `LICENSES.txt` に収録）
 - タブレットでは、画面にタッチ操作ボタン（十字キー＋「しらべる」「メニュー」）が自動で表示されます
+- 画面をタップすると、その場所まで自動で歩きます（建物や水場は道を探して避けます）。歩いている途中で十字キーやキーボードを押すと、手の操作が優先されます。頭の上の「？」などの吹き出しや、下に出る案内カードは、触るとそのまま開けます
