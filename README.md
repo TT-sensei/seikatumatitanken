@@ -30,6 +30,7 @@
   - `src/main.ts`：ゲーム全体の進行
 - `dist/bundle.js`：`src/` をまとめた実行用ファイル。ブラウザが実際に読み込むのはこちら
 - `assets/props/`：建物や小物の画像
+- `assets/fonts/`：フォントファイル（Varela Round / Silkscreen）
 - `assets/characters/`：ナビキャラの画像（後述）
 
 ## キャラクター画像
@@ -69,5 +70,9 @@ esbuild src/main.ts --bundle --format=iife --charset=utf8 --outfile=dist/bundle.
 
 ## 開発方針
 
-ゲーム本体は静的HTML/CSS/JavaScriptで動作し、外部API・バックエンドを使いません。
-（プラットフォーム連携用のスクリプトを `index.html` から読み込む形になっています。読み込めない環境では、保存はlocalStorageに切り替わって動作します。）
+静的HTML/CSS/JavaScriptのみで動作し、外部API・外部サービス・外部フォントや外部音声への通信は一切しません。インターネット接続がなくても全機能が動作します。
+
+- 保存はlocalStorageのみ（キー `navi_town_save_v1`）
+- 音（BGM・効果音）はWeb Audioでその場で合成して鳴らします。音声ファイルは使いません
+- フォントは `assets/fonts/` に自前で配置しています（Varela Round / Silkscreen、ともにSIL Open Font License 1.1。ライセンス文は `LICENSES.txt` に収録）
+- タブレットでは、画面にタッチ操作ボタン（十字キー＋「しらべる」「メニュー」）が自動で表示されます

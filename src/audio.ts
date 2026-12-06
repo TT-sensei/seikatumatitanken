@@ -1,6 +1,5 @@
 import type { MapId, SeasonKind, WeatherKind } from './types';
 
-type SfxName = 'step' | 'discovery' | 'talk' | 'switch';
 type TimeBand = 'morning' | 'afternoon' | 'dusk' | 'night';
 
 export interface AudioEnvironment {
@@ -44,10 +43,6 @@ export class SoundEngine {
   private bgmGain: GainNode | null = null;
 
   private enabled = true;
-  private bgmBuffer: AudioBuffer | null = null;
-  private bgmSource: AudioBufferSourceNode | null = null;
-  private bgmLoading = false;
-  private sfxBuffers: Partial<Record<SfxName, AudioBuffer>> = {};
   private bgmTimer: number | null = null;
   private stepIndex = 0;
   private lastStepTime = 0;
@@ -131,11 +126,7 @@ export class SoundEngine {
     }
     if (!this.ctx) return;
 
-    if (
-      this.ctx.state === 'running' &&
-      this.bgmLoading &&
-      (!this.enabled || this.ambientGraph !== null)
-    ) {
+    if (this.ctx.state === 'running' && (!this.enabled || this.ambientGraph !== null)) {
       return;
     }
 
@@ -149,11 +140,6 @@ export class SoundEngine {
           }
         })
         .catch(() => {});
-    }
-
-    if (!this.bgmLoading) {
-      this.bgmLoading = true;
-      void this.preloadAssets();
     }
 
     if (this.enabled) {
@@ -234,52 +220,6 @@ export class SoundEngine {
     return buffer;
   }
 
-  private async preloadAssets(): Promise<void> {
-    if (!this.ctx) return;
-    const loadOne = async (url: string): Promise<AudioBuffer | null> => {
-      try {
-        const res = await fetch(url);
-        if (!res.ok) return null;
-        const arr = await res.arrayBuffer();
-        return await this.ctx!.decodeAudioData(arr);
-      } catch {
-        return null;
-      }
-    };
-
-    const [bgm, step, discovery, talk, sw] = await Promise.all([
-      loadOne('assets/audio/town_bgm.mp3'),
-      loadOne('assets/audio/step.wav'),
-      loadOne('assets/audio/discovery.wav'),
-      loadOne('assets/audio/talk.wav'),
-      loadOne('assets/audio/switch.wav'),
-    ]);
-
-    if (step) this.sfxBuffers.step = step;
-    if (discovery) this.sfxBuffers.discovery = discovery;
-    if (talk) this.sfxBuffers.talk = talk;
-    if (sw) this.sfxBuffers.switch = sw;
-    if (bgm) {
-      this.bgmBuffer = bgm;
-      if (this.enabled && !this.bgmSource) {
-        this.stopSynthFallback();
-        this.startBufferBgm();
-      }
-    }
-  }
-
-  private playBuffer(buf: AudioBuffer | undefined, volume: number): boolean {
-    if (!this.enabled || !this.ctx || !this.masterGain || !buf) return false;
-    const src = this.ctx.createBufferSource();
-    src.buffer = buf;
-    const gain = this.ctx.createGain();
-    gain.gain.value = volume;
-    src.connect(gain);
-    gain.connect(this.masterGain);
-    src.start();
-    return true;
-  }
-
   private playTone(
     freq: number,
     duration: number,
@@ -308,21 +248,9 @@ export class SoundEngine {
 
   // ==================== BGM ====================
 
-  private startBufferBgm(): void {
-    if (!this.enabled || !this.ctx || !this.bgmGain || !this.bgmBuffer || this.bgmSource) return;
-    const src = this.ctx.createBufferSource();
-    src.buffer = this.bgmBuffer;
-    src.loop = true;
-    src.connect(this.bgmGain);
-    src.start();
-    this.bgmSource = src;
-  }
-
   private startBgm(): void {
     if (!this.enabled || !this.ctx) return;
-    if (this.bgmBuffer) {
-      this.startBufferBgm();
-    } else if (this.bgmTimer === null) {
+    if (this.bgmTimer === null) {
       const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 523.25, 440.0, 523.25];
       this.bgmTimer = window.setInterval(() => {
         if (!this.enabled || !this.ctx || this.ctx.state !== 'running') return;
@@ -333,24 +261,11 @@ export class SoundEngine {
     }
   }
 
-  private stopSynthFallback(): void {
+  stopBgm(): void {
     if (this.bgmTimer !== null) {
       window.clearInterval(this.bgmTimer);
       this.bgmTimer = null;
     }
-  }
-
-  stopBgm(): void {
-    if (this.bgmSource) {
-      try {
-        this.bgmSource.stop();
-        this.bgmSource.disconnect();
-      } catch {
-        // already stopped
-      }
-      this.bgmSource = null;
-    }
-    this.stopSynthFallback();
   }
 
   // ==================== AMBIENT SOUNDSCAPE ====================
@@ -1261,9 +1176,7 @@ export class SoundEngine {
     if (now - this.lastStepTime < 280) return;
     this.lastStepTime = now;
     if (!this.enabled) return;
-    if (!this.playBuffer(this.sfxBuffers.step, 0.22)) {
-      this.playTone(185 + (Math.random() * 25 - 12), 0.055, 'triangle', 0.02, 0, 120);
-    }
+    this.playTone(185 + (Math.random() * 25 - 12), 0.055, 'triangle', 0.02, 0, 120);
   }
 
   playExamine(): void {
@@ -1273,27 +1186,21 @@ export class SoundEngine {
 
   playDiscovery(): void {
     if (!this.enabled) return;
-    if (!this.playBuffer(this.sfxBuffers.discovery, 0.42)) {
-      const notes = [523.25, 659.25, 783.99, 1046.5];
-      notes.forEach((n, i) => {
-        this.playTone(n, 0.24, 'triangle', 0.085, i * 0.08);
-      });
-    }
+    const notes = [523.25, 659.25, 783.99, 1046.5];
+    notes.forEach((n, i) => {
+      this.playTone(n, 0.24, 'triangle', 0.085, i * 0.08);
+    });
   }
 
   playTalk(): void {
     if (!this.enabled) return;
-    if (!this.playBuffer(this.sfxBuffers.talk, 0.36)) {
-      this.playTone(440 + Math.random() * 140, 0.07, 'sine', 0.055, 0);
-    }
+    this.playTone(440 + Math.random() * 140, 0.07, 'sine', 0.055, 0);
   }
 
   playSwitch(): void {
     if (!this.enabled) return;
-    if (!this.playBuffer(this.sfxBuffers.switch, 0.4)) {
-      this.playTone(392.0, 0.12, 'triangle', 0.07, 0, 587.33);
-      this.playTone(783.99, 0.18, 'sine', 0.065, 0.08);
-    }
+    this.playTone(392.0, 0.12, 'triangle', 0.07, 0, 587.33);
+    this.playTone(783.99, 0.18, 'sine', 0.065, 0.08);
   }
 
   playUiClick(): void {

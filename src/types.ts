@@ -408,29 +408,5 @@ export interface GameHandle {
 declare global {
   interface Window {
     game?: GameHandle;
-    pillowfort?: {
-      storage?: {
-        get<T = unknown>(key: string, defaultValue?: T): Promise<T | null>;
-        set<T>(key: string, value: T): Promise<T>;
-        delete(key: string): Promise<void>;
-        clear(): Promise<void>;
-        keys(): Promise<string[]>;
-        onAutoSave?(
-          callback: (reason: string) => Record<string, unknown> | unknown | void | Promise<Record<string, unknown> | unknown | void>,
-          options?: { intervalMs?: number; key?: string },
-        ): () => void;
-      };
-      gamepad?: {
-        setControls(controls: {
-          dpad?: true | 'arrows' | 'wasd';
-          a?: true | string | { label: string; key: string };
-          b?: true | string | { label: string; key: string };
-          x?: true | string | { label: string; key: string };
-          y?: true | string | { label: string; key: string };
-          look?: (dx: number, dy: number) => void;
-          zoom?: true;
-        } | null): void;
-      };
-    };
   }
 }

@@ -3911,4 +3911,87 @@ rt {
   margin-top: 14px;
 }
 
+/* ==================== タッチ操作ボタン（自前実装） ==================== */
 
+#touch-controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: none;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 16px calc(16px + env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+
+#touch-controls.is-visible {
+  display: flex;
+}
+
+.tc-dpad {
+  position: relative;
+  width: 168px;
+  height: 168px;
+}
+
+.tc-btn {
+  pointer-events: auto;
+  font-family: var(--font-ui);
+  color: var(--ink);
+  background: rgba(255, 252, 244, 0.92);
+  border: 2.5px solid rgba(44, 49, 61, 0.35);
+  box-shadow: 0 3px 8px rgba(44, 49, 61, 0.25);
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+
+.tc-btn.is-pressed {
+  background: #ffe1ae;
+}
+
+.tc-dpad .tc-btn {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.tc-up {
+  top: 0;
+  left: 56px;
+}
+
+.tc-left {
+  top: 56px;
+  left: 0;
+}
+
+.tc-right {
+  top: 56px;
+  right: 0;
+}
+
+.tc-down {
+  bottom: 0;
+  left: 56px;
+}
+
+.tc-actions {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.tc-action {
+  min-width: 84px;
+  height: 64px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 0 16px;
+}

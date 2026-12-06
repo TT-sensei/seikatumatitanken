@@ -300,25 +300,14 @@ export async function loadSaveData(): Promise<SaveData> {
     return save;
   };
 
-  const storage = window.pillowfort?.storage;
-  if (storage) {
-    try {
-      const timeout = new Promise<null>((resolve) => setTimeout(() => resolve(null), 500));
-      const data = await Promise.race([storage.get(SAVE_KEY, null), timeout]);
-      return applyLocalAudioFallback(hydrateSave(data), Boolean(data && typeof data === 'object'));
-    } catch {
-      return applyLocalAudioFallback(createDefaultSave(), false);
-    }
-  }
-
   try {
     const rawStr = window.localStorage.getItem(SAVE_KEY);
-    if (rawStr) return hydrateSave(JSON.parse(rawStr));
+    if (rawStr) return applyLocalAudioFallback(hydrateSave(JSON.parse(rawStr)), true);
   } catch {
     const mem = memoryFallback.get(SAVE_KEY);
     if (mem) {
       try {
-        return hydrateSave(JSON.parse(mem));
+        return applyLocalAudioFallback(hydrateSave(JSON.parse(mem)), true);
       } catch {
         return applyLocalAudioFallback(createDefaultSave(), false);
       }
@@ -329,16 +318,6 @@ export async function loadSaveData(): Promise<SaveData> {
 
 export async function persistSaveData(data: SaveData): Promise<void> {
   persistAudioEnabled(data.audioEnabled);
-  const storage = window.pillowfort?.storage;
-  if (storage) {
-    try {
-      await storage.set(SAVE_KEY, data);
-      return;
-    } catch {
-      // Fall through to localStorage / memory fallback
-    }
-  }
-
   const serialized = JSON.stringify(data);
   try {
     window.localStorage.setItem(SAVE_KEY, serialized);
@@ -349,16 +328,6 @@ export async function persistSaveData(data: SaveData): Promise<void> {
 
 export async function loadSketchDataUrl(obsId: string): Promise<string | null> {
   const key = `${SKETCH_KEY_PREFIX}${obsId}`;
-  const storage = window.pillowfort?.storage;
-  if (storage) {
-    try {
-      const timeout = new Promise<null>((resolve) => setTimeout(() => resolve(null), 400));
-      const res = await Promise.race([storage.get<string>(key, undefined), timeout]);
-      if (typeof res === 'string' && res.startsWith('data:image/')) return res;
-    } catch {
-      // Fall through
-    }
-  }
   try {
     const raw = window.localStorage.getItem(key);
     if (raw && raw.startsWith('data:image/')) return raw;
@@ -371,15 +340,6 @@ export async function loadSketchDataUrl(obsId: string): Promise<string | null> {
 
 export async function saveSketchDataUrl(obsId: string, dataUrl: string): Promise<void> {
   const key = `${SKETCH_KEY_PREFIX}${obsId}`;
-  const storage = window.pillowfort?.storage;
-  if (storage) {
-    try {
-      await storage.set(key, dataUrl);
-      return;
-    } catch {
-      // Fall through
-    }
-  }
   try {
     window.localStorage.setItem(key, dataUrl);
   } catch {
@@ -389,15 +349,6 @@ export async function saveSketchDataUrl(obsId: string, dataUrl: string): Promise
 
 export async function deleteSketchDataUrl(obsId: string): Promise<void> {
   const key = `${SKETCH_KEY_PREFIX}${obsId}`;
-  const storage = window.pillowfort?.storage;
-  if (storage) {
-    try {
-      await storage.delete(key);
-      return;
-    } catch {
-      // Fall through
-    }
-  }
   try {
     window.localStorage.removeItem(key);
   } catch {
@@ -406,15 +357,6 @@ export async function deleteSketchDataUrl(obsId: string): Promise<void> {
 }
 
 export function registerAutoSave(getSnapshot: () => SaveData): () => void {
-  const storage = window.pillowfort?.storage;
-  if (storage?.onAutoSave) {
-    return storage.onAutoSave(
-      () => ({
-        [SAVE_KEY]: getSnapshot(),
-      }),
-      { intervalMs: 10000 },
-    );
-  }
   const onBeforeUnload = () => {
     const serialized = JSON.stringify(getSnapshot());
     try {
@@ -427,14 +369,64 @@ export function registerAutoSave(getSnapshot: () => SaveData): () => void {
   return () => window.removeEventListener('beforeunload', onBeforeUnload);
 }
 
-export function setTouchControls(active: boolean): void {
-  if (active) {
-    window.pillowfort?.gamepad?.setControls({
-      dpad: 'arrows',
-      a: { label: '調べる', key: 'Space' },
-      b: { label: 'メニュー', key: 'M' },
+// ==================== タッチ操作ボタン（自前実装） ====================
+
+let touchControlsBound = false;
+
+function ensureTouchControls(): HTMLElement | null {
+  const el = document.getElementById('touch-controls');
+  if (!el) return null;
+  if (!touchControlsBound) {
+    touchControlsBound = true;
+    const send = (type: 'keydown' | 'keyup', key: string, code: string) => {
+      window.dispatchEvent(new KeyboardEvent(type, { key, code, bubbles: true }));
+    };
+    el.querySelectorAll<HTMLButtonElement>('button[data-key]').forEach((btn) => {
+      const key = btn.dataset.key ?? '';
+      const code = btn.dataset.code ?? '';
+      const down = (e: Event) => {
+        e.preventDefault();
+        btn.classList.add('is-pressed');
+        send('keydown', key, code);
+      };
+      const up = (e: Event) => {
+        e.preventDefault();
+        if (btn.classList.contains('is-pressed')) {
+          btn.classList.remove('is-pressed');
+          send('keyup', key, code);
+        }
+      };
+      btn.addEventListener('pointerdown', down);
+      btn.addEventListener('pointerup', up);
+      btn.addEventListener('pointerleave', up);
+      btn.addEventListener('pointercancel', up);
+      btn.addEventListener('contextmenu', (e) => e.preventDefault());
     });
+  }
+  return el;
+}
+
+function releaseTouchControls(el: HTMLElement): void {
+  el.querySelectorAll<HTMLButtonElement>('button.is-pressed').forEach((btn) => {
+    btn.classList.remove('is-pressed');
+    window.dispatchEvent(
+      new KeyboardEvent('keyup', {
+        key: btn.dataset.key ?? '',
+        code: btn.dataset.code ?? '',
+        bubbles: true,
+      }),
+    );
+  });
+}
+
+export function setTouchControls(active: boolean): void {
+  const el = ensureTouchControls();
+  if (!el) return;
+  const touchCapable = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+  if (active && touchCapable) {
+    el.classList.add('is-visible');
   } else {
-    window.pillowfort?.gamepad?.setControls(null);
+    releaseTouchControls(el);
+    el.classList.remove('is-visible');
   }
 }

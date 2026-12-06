@@ -3,10 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <meta name="pillowfort:mobile-ready">
   <title>ナビたちのまち探検</title>
   <link rel="stylesheet" href="styles.css">
-  <script src="https://www.gstatic.com/pillowfort/storage/v1.js" crossorigin="anonymous"></script><script src="https://www.gstatic.com/pillowfort/touch-gamepad/v1.js" crossorigin="anonymous"></script>
 </head>
 <body>
   <div id="game-root">
@@ -19,6 +17,19 @@
       <div id="context-prompt" class="is-hidden"></div>
       <div id="modal-overlay" class="is-hidden"></div>
       <div id="title-overlay"></div>
+    </div>
+
+    <div id="touch-controls">
+      <div class="tc-dpad">
+        <button type="button" class="tc-btn tc-up" data-key="ArrowUp" data-code="ArrowUp" aria-label="うえ">▲</button>
+        <button type="button" class="tc-btn tc-left" data-key="ArrowLeft" data-code="ArrowLeft" aria-label="ひだり">◀</button>
+        <button type="button" class="tc-btn tc-right" data-key="ArrowRight" data-code="ArrowRight" aria-label="みぎ">▶</button>
+        <button type="button" class="tc-btn tc-down" data-key="ArrowDown" data-code="ArrowDown" aria-label="した">▼</button>
+      </div>
+      <div class="tc-actions">
+        <button type="button" class="tc-btn tc-action" data-key=" " data-code="Space">しらべる</button>
+        <button type="button" class="tc-btn tc-action" data-key="m" data-code="KeyM">メニュー</button>
+      </div>
     </div>
   </div>
 
