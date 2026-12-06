@@ -1557,6 +1557,7 @@
       color: "#2f539b",
       bgTint: "#e7eefc",
       imagePath: "assets/characters/riku.png",
+      facePath: "assets/characters/riku-face.png",
       intro: "\u3044\u3064\u3082 \u3052\u3093\u304D\u3044\u3063\u3071\u3044\uFF01 \u307E\u3061\u306E \u3059\u307F\u305A\u307F\u307E\u3067 \u3042\u308B\u3044\u3066 \u3042\u3093\u305C\u3093\u3068 \u30EF\u30AF\u30EF\u30AF\u3092 \u307F\u3064\u3051\u3088\u3046\u3002",
       spots: {
         morning: { area: "park", tx: 16, ty: 36, note: "\u3053\u3046\u3048\u3093\u306E \u3053\u307F\u3061 \u3061\u304B\u304F" },
@@ -1624,6 +1625,7 @@
       color: "#1b6be0",
       bgTint: "#e3f0ff",
       imagePath: "assets/characters/sora.png",
+      facePath: "assets/characters/sora-face.png",
       intro: "\u304A\u3082\u3044\u305F\u3063\u305F\u3089 \u3059\u3050 \u3057\u3085\u3063\u3071\u3064\uFF01 \u3052\u3093\u304D\u306A \u305B\u3044\u304B\u3064\u3057\u3085\u3046\u304B\u3093\u3067 \u307E\u3061\u3092 \u304B\u3051\u3081\u3050\u308B\u3088\u3002",
       spots: {
         morning: { area: "school", tx: 75, ty: 37, note: "\u304C\u3063\u3053\u3046\u306E \u30B0\u30E9\u30A6\u30F3\u30C9" },
@@ -1691,6 +1693,7 @@
       color: "#4f92d6",
       bgTint: "#e5f4ff",
       imagePath: "assets/characters/kai.png",
+      facePath: "assets/characters/kai-face.png",
       intro: "\u300C\u3069\u3046\u3057\u3066\u3060\u308D\u3046\uFF1F\u300D\u304C \u304F\u3061\u3050\u305B\u3002\u307E\u3061\u306E \u3075\u3057\u304E\u3068 \u3057\u304F\u307F\u3092 \u3058\u3063\u304F\u308A \u304B\u3093\u3055\u3064\u3057\u3088\u3046\u3002",
       spots: {
         morning: { area: "library", tx: 77, ty: 12, note: "\u3068\u3057\u3087\u304B\u3093\u306E \u3044\u308A\u3050\u3061\u307E\u3048" },
@@ -1758,6 +1761,7 @@
       color: "#c97a4b",
       bgTint: "#fff1e6",
       imagePath: "assets/characters/saku.png",
+      facePath: "assets/characters/saku-face.png",
       intro: "\u304A\u3057\u3083\u3079\u308A\u3068 \u305F\u3059\u3051\u3042\u3044\u304C \u3060\u3044\u3059\u304D\uFF01 \u307E\u3061\u306E \u3072\u3068\u3068\u306E \u3084\u3055\u3057\u3044 \u3064\u306A\u304C\u308A\u3092 \u307F\u3064\u3051\u3088\u3046\u3002",
       spots: {
         morning: { area: "shopping", tx: 39, ty: 59, note: "\u3057\u3087\u3046\u3066\u3093\u304C\u3044\u306E \u30D1\u30F3\u3084\u3055\u3093 \u307E\u3048" },
@@ -1825,6 +1829,7 @@
       color: "#e57c23",
       bgTint: "#fff3e2",
       imagePath: "assets/characters/tsuki.png",
+      facePath: "assets/characters/tsuki-face.png",
       intro: "\u304F\u3055\u3070\u306A\u306E \u304B\u304A\u308A\u3084 \u3068\u308A\u306E \u3053\u3048\u304C \u3060\u3044\u3059\u304D\uFF01 \u3061\u3044\u3055\u306A \u3044\u306E\u3061\u3068 \u304D\u305B\u3064\u306E \u3075\u3057\u304E\u3092 \u307F\u3064\u3051\u306B \u3044\u3053\u3046\u3002",
       spots: {
         morning: { area: "forest", tx: 15, ty: 13, note: "\u3082\u308A\u306E \u3072\u3060\u307E\u308A \u3072\u308D\u3070" },
@@ -1892,6 +1897,7 @@
       color: "#4c75a8",
       bgTint: "#eaf2fa",
       imagePath: "assets/characters/nami.png",
+      facePath: "assets/characters/nami-face.png",
       intro: "\u307E\u3044\u306B\u3061\u306E \u3044\u3057\u3087\u304F\u3058\u3085\u3046\u3084 \u304A\u304B\u3044\u3082\u306E\u306E \u304F\u3075\u3046\u3092 \u305F\u3044\u305B\u3064\u306B\u3057\u305F\u3044\u306A\u3002\u3044\u3063\u3057\u3087\u306B \u304F\u3089\u3057\u3092 \u305F\u3044\u3051\u3093\u3057\u3088\u3046\uFF01",
       spots: {
         morning: { area: "residential", tx: 12, ty: 59, note: "\u3058\u3085\u3046\u305F\u304F\u304C\u3044\u306E \u30DD\u30B9\u30C8\u306E \u307E\u3048" },
@@ -24000,7 +24006,7 @@
     const ch = CHARACTERS[charId];
     return `
     <div class="discovery-char-comment" style="border-color:${ch.color}; background:${ch.bgTint}">
-      <img src="${ch.imagePath}" alt="${ch.name}" />
+      <img src="${ch.facePath}" alt="${ch.name}" />
       <div>
         <div class="comment-speaker" style="color:${ch.color}">${ch.name}\u306E\u3072\u3068\u3053\u3068</div>
         <p>\u300C${text}\u300D</p>
@@ -26025,7 +26031,7 @@ ${m}` : m;
       <div class="hud-left-col">
         <div class="hud-top-left">
           <div class="hud-avatar" style="border-color:${ch.color}; background:${ch.bgTint}">
-            <img src="${ch.imagePath}" alt="${ch.name}" />
+            <img src="${ch.facePath}" alt="${ch.name}" />
           </div>
           <div class="hud-info">
             <div class="hud-area-row">
@@ -26274,7 +26280,7 @@ ${m}` : m;
         ${discovery.diagramId ? '<div id="discovery-diagram-slot"></div>' : ""}
         ${isSpecialty ? `<div class="specialty-banner"><strong>\u2728 ${ch.name}\u306E \u5F97\u610F\u5206\u91CE\uFF08${ch.specialtyTheme}\uFF09\u30A2\u30C9\u30D0\u30A4\u30B9\uFF1A</strong>${ch.specialtyTip}</div>` : ""}
         <div class="discovery-char-comment" style="border-color:${ch.color}; background:${ch.bgTint}">
-          <img src="${ch.imagePath}" alt="${ch.name}" />
+          <img src="${ch.facePath}" alt="${ch.name}" />
           <div>
             <div class="comment-speaker" style="color:${ch.color}">${ch.name}\u306E\u3072\u3068\u3053\u3068</div>
             <p>\u300C${discovery.comments[activeChar]}\u300D</p>
@@ -26348,7 +26354,7 @@ ${m}` : m;
         <div class="quiz-feedback is-hidden" id="quiz-feedback"></div>
         <div id="quiz-diagram-slot" class="is-hidden"></div>
         <div class="discovery-char-comment" style="border-color:${ch.color}; background:${ch.bgTint}">
-          <img src="${ch.imagePath}" alt="${ch.name}" />
+          <img src="${ch.facePath}" alt="${ch.name}" />
           <div>
             <div class="comment-speaker" style="color:${ch.color}">${ch.name}\u306E\u304A\u3046\u3048\u3093</div>
             <p id="quiz-cheer-text">\u300C\u307E\u3061\u3084 \u304A\u3046\u3061\u306E \u5834\u9762\u3092 \u304A\u3082\u3044\u3046\u304B\u3079\u3066\u3001\u3053\u308C\u3060\uFF01\u3068 \u304A\u3082\u3046 \u3053\u305F\u3048\u3092 \u3048\u3089\u3093\u3067\u306D\uFF01\u300D</p>
@@ -27267,7 +27273,7 @@ ${m}` : m;
         <div class="bakery-grid">${cardsHtml}</div>
         <div class="bakery-bag-row">${bagSummary}</div>
         <div class="discovery-char-comment" style="border-color:${ch.color}; background:${ch.bgTint}">
-          <img src="${ch.imagePath}" alt="${ch.name}" />
+          <img src="${ch.facePath}" alt="${ch.name}" />
           <div>
             <div class="comment-speaker" style="color:${ch.color}">${ch.name}\u306E\u3072\u3068\u3053\u3068</div>
             <p>\u300C\u5546\u5E97\u8857\u306E \u304A\u307F\u305B\u3069\u3046\u3057\u3067 \u5354\u529B\u3057\u3066 \u30D1\u30F3\u3092 \u4F5C\u3063\u3066\u3044\u308B\u3093\u3060\u306D\uFF01 \u3068\u3063\u3066\u3082 \u304A\u3044\u3057\u305D\u3046\uFF01\u300D</p>

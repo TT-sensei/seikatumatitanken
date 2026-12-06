@@ -483,7 +483,7 @@ export class GameOverlays {
       <div class="hud-left-col">
         <div class="hud-top-left">
           <div class="hud-avatar" style="border-color:${ch.color}; background:${ch.bgTint}">
-            <img src="${ch.imagePath}" alt="${ch.name}" />
+            <img src="${ch.facePath}" alt="${ch.name}" />
           </div>
           <div class="hud-info">
             <div class="hud-area-row">
@@ -790,7 +790,7 @@ export class GameOverlays {
             : ''
         }
         <div class="discovery-char-comment" style="border-color:${ch.color}; background:${ch.bgTint}">
-          <img src="${ch.imagePath}" alt="${ch.name}" />
+          <img src="${ch.facePath}" alt="${ch.name}" />
           <div>
             <div class="comment-speaker" style="color:${ch.color}">${ch.name}のひとこと</div>
             <p>「${discovery.comments[activeChar]}」</p>
@@ -895,7 +895,7 @@ export class GameOverlays {
         <div class="quiz-feedback is-hidden" id="quiz-feedback"></div>
         <div id="quiz-diagram-slot" class="is-hidden"></div>
         <div class="discovery-char-comment" style="border-color:${ch.color}; background:${ch.bgTint}">
-          <img src="${ch.imagePath}" alt="${ch.name}" />
+          <img src="${ch.facePath}" alt="${ch.name}" />
           <div>
             <div class="comment-speaker" style="color:${ch.color}">${ch.name}のおうえん</div>
             <p id="quiz-cheer-text">「まちや おうちの 場面を おもいうかべて、これだ！と おもう こたえを えらんでね！」</p>
@@ -1968,7 +1968,7 @@ export class GameOverlays {
         <div class="bakery-grid">${cardsHtml}</div>
         <div class="bakery-bag-row">${bagSummary}</div>
         <div class="discovery-char-comment" style="border-color:${ch.color}; background:${ch.bgTint}">
-          <img src="${ch.imagePath}" alt="${ch.name}" />
+          <img src="${ch.facePath}" alt="${ch.name}" />
           <div>
             <div class="comment-speaker" style="color:${ch.color}">${ch.name}のひとこと</div>
             <p>「商店街の おみせどうしで 協力して パンを 作っているんだね！ とっても おいしそう！」</p>

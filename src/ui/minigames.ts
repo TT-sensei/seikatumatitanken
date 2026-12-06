@@ -209,7 +209,7 @@ function charCommentHtml(charId: CharacterId, text: string): string {
   const ch = CHARACTERS[charId];
   return `
     <div class="discovery-char-comment" style="border-color:${ch.color}; background:${ch.bgTint}">
-      <img src="${ch.imagePath}" alt="${ch.name}" />
+      <img src="${ch.facePath}" alt="${ch.name}" />
       <div>
         <div class="comment-speaker" style="color:${ch.color}">${ch.name}のひとこと</div>
         <p>「${text}」</p>

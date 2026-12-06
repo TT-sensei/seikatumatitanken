@@ -232,6 +232,7 @@ export interface CharacterDef {
   color: string;
   bgTint: string;
   imagePath: string;
+  facePath: string;
   intro: string;
   /** Home/schedule coordinates in tile units */
   spots: Record<TimePeriod, { area: AreaId; tx: number; ty: number; note: string }>;

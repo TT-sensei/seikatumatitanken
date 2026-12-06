@@ -102,6 +102,7 @@ export const CHARACTERS: Record<CharacterId, CharacterDef> = {
     color: '#2f539b',
     bgTint: '#e7eefc',
     imagePath: 'assets/characters/riku.png',
+    facePath: 'assets/characters/riku-face.png',
     intro: 'いつも げんきいっぱい！ まちの すみずみまで あるいて あんぜんと ワクワクを みつけよう。',
     spots: {
       morning: { area: 'park', tx: 16, ty: 36, note: 'こうえんの こみち ちかく' },
@@ -169,6 +170,7 @@ export const CHARACTERS: Record<CharacterId, CharacterDef> = {
     color: '#1b6be0',
     bgTint: '#e3f0ff',
     imagePath: 'assets/characters/sora.png',
+    facePath: 'assets/characters/sora-face.png',
     intro: 'おもいたったら すぐ しゅっぱつ！ げんきな せいかつしゅうかんで まちを かけめぐるよ。',
     spots: {
       morning: { area: 'school', tx: 75, ty: 37, note: 'がっこうの グラウンド' },
@@ -236,6 +238,7 @@ export const CHARACTERS: Record<CharacterId, CharacterDef> = {
     color: '#4f92d6',
     bgTint: '#e5f4ff',
     imagePath: 'assets/characters/kai.png',
+    facePath: 'assets/characters/kai-face.png',
     intro: '「どうしてだろう？」が くちぐせ。まちの ふしぎと しくみを じっくり かんさつしよう。',
     spots: {
       morning: { area: 'library', tx: 77, ty: 12, note: 'としょかんの いりぐちまえ' },
@@ -303,6 +306,7 @@ export const CHARACTERS: Record<CharacterId, CharacterDef> = {
     color: '#c97a4b',
     bgTint: '#fff1e6',
     imagePath: 'assets/characters/saku.png',
+    facePath: 'assets/characters/saku-face.png',
     intro: 'おしゃべりと たすけあいが だいすき！ まちの ひととの やさしい つながりを みつけよう。',
     spots: {
       morning: { area: 'shopping', tx: 39, ty: 59, note: 'しょうてんがいの パンやさん まえ' },
@@ -370,6 +374,7 @@ export const CHARACTERS: Record<CharacterId, CharacterDef> = {
     color: '#e57c23',
     bgTint: '#fff3e2',
     imagePath: 'assets/characters/tsuki.png',
+    facePath: 'assets/characters/tsuki-face.png',
     intro: 'くさばなの かおりや とりの こえが だいすき！ ちいさな いのちと きせつの ふしぎを みつけに いこう。',
     spots: {
       morning: { area: 'forest', tx: 15, ty: 13, note: 'もりの ひだまり ひろば' },
@@ -437,6 +442,7 @@ export const CHARACTERS: Record<CharacterId, CharacterDef> = {
     color: '#4c75a8',
     bgTint: '#eaf2fa',
     imagePath: 'assets/characters/nami.png',
+    facePath: 'assets/characters/nami-face.png',
     intro: 'まいにちの いしょくじゅうや おかいものの くふうを たいせつにしたいな。いっしょに くらしを たいけんしよう！',
     spots: {
       morning: { area: 'residential', tx: 12, ty: 59, note: 'じゅうたくがいの ポストの まえ' },
