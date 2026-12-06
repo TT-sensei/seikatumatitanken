@@ -10,7 +10,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["電気を 家で 使える 強さに かえるため","雨水を ためるため","小鳥の 巣に するため"],
     correctIndex: 0,
     explanation: "発電所から 届く 電気は 強いので、電柱の 箱で 家で 使える 強さに かえているよ。",
-      },
+  },
   {
     discoveryId: 'town_rain_drain',
     domain: 'community',
@@ -19,7 +19,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["地下の 管を 通って、川などへ 流れる","水道の 蛇口へ もどる","ぜんぶ 空へ 飛んでいく"],
     correctIndex: 0,
     explanation: "雨水は、道路の ますから 地下の 管へ 入り、川などへ 流れていくよ。町によって しくみは ちがうんだ。",
-      },
+  },
   {
     discoveryId: 'equip_water_meter',
     domain: 'community',
@@ -28,7 +28,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["浄水場","消防署","郵便局"],
     correctIndex: 0,
     explanation: "川や ダムなどから 集めた 水は、浄水場できれいにして、水道管を 通って おうちに 届くよ。",
-      },
+  },
   {
     discoveryId: 'equip_guardrail',
     domain: 'traffic_safety',
@@ -36,7 +36,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["車が 歩道に 入るのを ふせぎ、人を 守るため","雨水を かくすため","自転車の 練習を するため"],
     correctIndex: 0,
     explanation: "ガードレールは、車が 歩道に 入りにくくして、歩く 人などを 守る 工夫だよ。",
-      },
+  },
   {
     discoveryId: 'equip_road_sign_stop',
     domain: 'traffic_safety',
@@ -44,7 +44,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["交差点の 手前で 止まる","速く 走りぬける","クラクションを ならす"],
     correctIndex: 0,
     explanation: "「止まれ」の 標識は、車に 一度 止まって 安全を たしかめるように 知らせているよ。",
-      },
+  },
   {
     discoveryId: 'equip_road_reflector',
     domain: 'traffic_safety',
@@ -53,7 +53,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["車の ライトの 光を 返すから","中で 電気を 作っているから","小さな 電球が 光るから"],
     correctIndex: 0,
     explanation: "反射材は、車の ライトの 光を もと来た 方向へ 返すよ。だから 運転する 人から 見えやすくなるんだ。",
-      },
+  },
   {
     discoveryId: 'equip_acoustic_signal',
     domain: 'people',
@@ -62,7 +62,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["目の 見えにくい 人に 青信号を 知らせるため","鳥を よびよせるため","音楽を 聞かせるため"],
     correctIndex: 0,
     explanation: "信号の 音は、目の 見えにくい 人にも 青になったことを 知らせる 工夫だよ。",
-      },
+  },
   {
     discoveryId: 'equip_stop_line',
     domain: 'traffic_safety',
@@ -71,7 +71,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["横断歩道の 手前に ある 停止線の前","横断歩道の 真ん中","信号機を すぎた ところ"],
     correctIndex: 0,
     explanation: "停止線は、車が 止まる 場所を 示す 白い 線だよ。横断歩道の 手前で 止まろう。",
-      },
+  },
   {
     discoveryId: 'equip_evac_sign',
     domain: 'traffic_safety',
@@ -80,7 +80,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["役目が ちがう。避難場所は 命を守るために 逃げる所、避難所は しばらく過ごす所","まったく 同じ 意味","避難所は 公園の 遊具のこと"],
     correctIndex: 0,
     explanation: "避難場所は 災害の 危険から 命を 守るために 逃げる所。避難所は 家に 戻れないときなどに しばらく 過ごす所だよ。どこへ 行くかは 大人と 地域の ハザードマップで たしかめよう。",
-      },
+  },
   {
     discoveryId: 'equip_bollard',
     domain: 'traffic_safety',
@@ -88,7 +88,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["車が 入ってくるのを ふせぎ、歩く 人を 守るため","背くらべを するため","かけっこの ゴールに するため"],
     correctIndex: 0,
     explanation: "車止めは、車が 歩道や 公園に 入りにくくして、歩く 人を 守るために あるよ。",
-      },
+  },
   {
     discoveryId: 'public_phone',
     domain: 'traffic_safety',
@@ -96,7 +96,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["携帯電話が 使えないときなどに、電話を かけられる","飲みものを 買う","本を 借りる"],
     correctIndex: 0,
     explanation: "公衆電話からは、110ばんや 119ばんにも 電話できるよ。災害のときに 使えることも あるので、場所を 知っておくと 安心だね。",
-      },
+  },
   {
     discoveryId: 'fire_hydrant',
     domain: 'traffic_safety',
@@ -104,7 +104,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["消防車の ホースを つないで、水を 出す","消防車を 充電する","煙を すいこむ"],
     correctIndex: 0,
     explanation: "消火栓は 地下の 水道管につながっているよ。消防車が ホースを つないで、火を 消す 水を 取り出すんだ。",
-      },
+  },
 
   // ---- 自然・季節・生き物の不思議 ----
   {
@@ -115,7 +115,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["たねを 風に のせて 運ぶため","雨水を ためるため","虫を つかまえるため"],
     correctIndex: 0,
     explanation: "わた毛は 風を うけて、たねを 遠くまで 運ぶ 手伝いを するよ。",
-      },
+  },
   {
     discoveryId: 'nature_earthworm',
     domain: 'nature',
@@ -123,7 +123,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["土を ほぐし、落ち葉などを くずす 手伝いを する","土を 石に かえる","花に 水を かける"],
     correctIndex: 0,
     explanation: "ミミズは 土の中を 動いて 土を ほぐすよ。落ち葉などを 食べて、土を ゆたかにする 手伝いも するんだ。",
-      },
+  },
   {
     discoveryId: 'park_ants',
     domain: 'nature',
@@ -131,7 +131,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["地面に においの 道しるべを つける","地図を 書いて わたす","歌を うたう"],
     correctIndex: 0,
     explanation: "えさを 見つけた アリは、帰るときに においの 道しるべを のこすよ。仲間は その においを たどるんだ。",
-      },
+  },
   {
     discoveryId: 'nature_frog_eggs',
     domain: 'nature',
@@ -140,7 +140,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["たまご → おたまじゃくし → カエル","さなぎ → たまご → カエル","おたまじゃくし → いもむし → カエル"],
     correctIndex: 0,
     explanation: "水の中の たまごから おたまじゃくしが 生まれ、足が はえて、しっぽが なくなると カエルに なるよ。",
-      },
+  },
   {
     discoveryId: 'nature_tree_rings',
     domain: 'nature',
@@ -148,7 +148,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["木が 育った 年月の 目安","木に とまった 鳥の 名前","木が 歩いた 場所"],
     correctIndex: 0,
     explanation: "多くの 木では、年輪が 1年に 1本ずつ ふえるよ。輪を 数えると、木が 何年くらい 育ったかの 目安に なるんだ。",
-      },
+  },
   {
     discoveryId: 'wonders_frost',
     domain: 'nature',
@@ -156,7 +156,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["空気の中の 水分が 冷えて、小さな 氷に なるから","白い ペンキが ぬられるから","塩が 空から ふるから"],
     correctIndex: 0,
     explanation: "地面や 葉が とても 冷えると、空気の中の 水分が 小さな 氷に なって、霜が できるよ。",
-      },
+  },
   {
     discoveryId: 'wonders_windmill',
     domain: 'nature',
@@ -164,7 +164,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["空気が 動くこと","山が 息を はくこと","電線が うちわに なること"],
     correctIndex: 0,
     explanation: "風は 空気が 動くことだよ。あたたかさの ちがいなどで、空気が 動くことが あるんだ。",
-      },
+  },
   {
     discoveryId: 'wonders_rainbow',
     domain: 'nature',
@@ -173,7 +173,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["太陽の 光が 水の つぶで 曲がり、色に 分かれるから","空に 絵の具が こぼれるから","鳥の 羽が 集まるから"],
     correctIndex: 0,
     explanation: "太陽の 光が 空気中の 水の つぶに 入ると、光が 曲がったり はね返ったりして、色が 見えるよ。",
-      },
+  },
   {
     discoveryId: 'wonders_puddle',
     domain: 'nature',
@@ -182,7 +182,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["水が 水蒸気になって 空気の中へ 出ていくから","アリが ぜんぶ 飲むから","夜になると 光って 消えるから"],
     correctIndex: 0,
     explanation: "太陽の 熱や 風で、水は 目に 見えない 水蒸気に なって 空気の中へ 出ていくよ。これを 蒸発というんだ。",
-      },
+  },
   {
     discoveryId: 'nature_cucumber',
     domain: 'food_life',
@@ -190,7 +190,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["つるに ぶら下がるように できる","土の 中に できる","池の 水の 中に できる"],
     correctIndex: 0,
     explanation: "キュウリは、つるを のばす 植物だよ。花が さいた あとに、つるに ぶら下がるように 実が できるんだ。",
-      },
+  },
   {
     discoveryId: 'town_rice_field',
     domain: 'food_life',
@@ -198,7 +198,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["稲（いね）","タンポポ","トウモロコシ"],
     correctIndex: 0,
     explanation: "田んぼで 育つ 稲に、米つぶが できるよ。春に 植えて、秋ごろに 収穫するんだ。",
-      },
+  },
   {
     discoveryId: 'nature_bird_feather',
     domain: 'nature',
@@ -206,7 +206,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["飛ぶことや、体を あたためること","土を ほること","水を 作ること"],
     correctIndex: 0,
     explanation: "羽は 空を 飛ぶのを 助けたり、体を あたためたりするよ。水を はじく 羽を もつ 鳥も いるんだ。",
-      },
+  },
   {
     discoveryId: 'nature_spider_web',
     domain: 'nature',
@@ -214,7 +214,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["虫を つかまえて 食べるため","ハンモックで ねるため","人の 家を かざるため"],
     correctIndex: 0,
     explanation: "クモの 巣に 虫が かかると、クモは その 虫を 食べることが あるよ。",
-      },
+  },
   {
     discoveryId: 'nature_butterfly_pupa',
     domain: 'nature',
@@ -222,7 +222,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["チョウ","カエル","魚"],
     correctIndex: 0,
     explanation: "アオムシは さなぎの 中で 体の 形が かわり、やがて チョウに なるよ。",
-      },
+  },
   {
     discoveryId: 'nature_morning_dew',
     domain: 'nature',
@@ -231,7 +231,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["部屋の 空気の 水分が、冷たい ガラスで 冷やされるから","ガラスが 汗を かくから","外の 雨が ガラスを 通りぬけるから"],
     correctIndex: 0,
     explanation: "部屋の あたたかい 空気に ふくまれる 水分が、冷たい 窓で 冷やされると 水の つぶに なるよ。これを 結露というんだ。",
-      },
+  },
 
   // ---- 生活の知恵・道具・社会の不思議 ----
   {
@@ -242,7 +242,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["二重の かべなどで、熱が うつりにくくしているから","中に こおりを 作る 機械が あるから","ふたに 魔法が かかっているから"],
     correctIndex: 0,
     explanation: "水とうは、二重の かべなどで 熱が うつりにくい つくりに なっているよ。だから 温度が かわりにくいんだ。",
-      },
+  },
   {
     discoveryId: 'home_flashlight_battery',
     domain: 'traffic_safety',
@@ -250,7 +250,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["正しい 向きに 入れると、電気が 流れるから","電池を かるくするため","色を そろえるため"],
     correctIndex: 0,
     explanation: "電池は プラスと マイナスの 向きを 合わせて 入れると、電気が 流れて ライトが つくよ。",
-      },
+  },
   {
     discoveryId: 'wonders_magnet_compass',
     domain: 'nature',
@@ -258,7 +258,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["鉄の クリップ","1円玉","プラスチックの 定規"],
     correctIndex: 0,
     explanation: "磁石は、鉄で できた ものを 引きつけるよ。すべての 金属が くっつくわけでは ないんだ。",
-      },
+  },
   {
     discoveryId: 'wonders_pencil_eraser',
     domain: 'self_life',
@@ -266,7 +266,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["黒い 粒が 消しゴムに くっついて はがれるから","消しゴムから 透明な インクが 出るから","紙を 切り取っているから"],
     correctIndex: 0,
     explanation: "消しゴムで こすると、えんぴつの 黒い 粒が 消しゴムに くっついて、紙から はがれるよ。",
-      },
+  },
   {
     discoveryId: 'home_food_container',
     domain: 'food_life',
@@ -274,7 +274,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["安全に 食べられる 期限と、おいしく 食べられる 目安","作った 日と 買った 日","どちらも 同じ 意味"],
     correctIndex: 0,
     explanation: "消費期限は 傷みやすい 食品を 安全に 食べられる 期限。賞味期限は おいしく 食べられる 目安だよ。どちらも 保存方法を 守り、開ける前の 食品についての 表示だよ。",
-      },
+  },
   {
     discoveryId: 'home_thermometer',
     domain: 'self_life',
@@ -282,7 +282,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["熱が あるかなど、体の ようすを たしかめるため","部屋の 温度を はかるため","時間を はかるため"],
     correctIndex: 0,
     explanation: "体温を はかると、熱が あるかなど 体の ようすを たしかめられるよ。いつもと ちがうときは 大人に 伝えよう。",
-      },
+  },
   {
     discoveryId: 'home_measuring_cup',
     domain: 'food_life',
@@ -290,7 +290,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["平らな 所に 置き、水の 面と 同じ 高さから 見る","ゆらしながら 見る","高い 所から 見下ろす"],
     correctIndex: 0,
     explanation: "計量カップを 平らな 所に 置き、水の 面と 同じ 高さから 目もりを 読むと、正しく はかりやすいよ。",
-      },
+  },
   {
     discoveryId: 'shop_bank',
     domain: 'consumer_eco',
@@ -298,7 +298,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["硬貨の 種類を 見分けやすくする 工夫","くつの すべり止め","重さを 1キログラムに するため"],
     correctIndex: 0,
     explanation: "硬貨には、穴や ふちの ぎざぎざなど、さわって 種類を 見分けやすくする 工夫が あるよ。",
-      },
+  },
   {
     discoveryId: 'shop_post_sorting',
     domain: 'community',
@@ -306,7 +306,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["届ける 地域ごとに 分けやすくするため","切手を はる 場所を 決めるため","手紙の 重さを はかるため"],
     correctIndex: 0,
     explanation: "郵便番号が あると、どの 地域へ 届けるか わかりやすくなり、手紙を 分けて 配りやすくなるよ。",
-      },
+  },
   {
     discoveryId: 'shop_bikeshop',
     domain: 'traffic_safety',
@@ -314,7 +314,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["ブレーキ","ぶどう","ぶた"],
     correctIndex: 0,
     explanation: "「ブ」は ブレーキのこと。タイヤや ハンドル、車体、ベルも たしかめて、安全に 乗ろうね。",
-      },
+  },
   {
     discoveryId: 'shop_florist',
     domain: 'people',
@@ -322,7 +322,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["水を 取りかえ、暑すぎない 場所に 飾る","水を 入れずに ストーブの 前に 置く","花びらに 油を ぬる"],
     correctIndex: 0,
     explanation: "花びんの 水を きれいに して、暑すぎない 場所に 飾ると、花を 長く 楽しみやすいよ。",
-      },
+  },
   {
     discoveryId: 'library_librarian_desk',
     domain: 'community',
@@ -330,7 +330,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["本を 仲間ごとに 分けて、見つけやすくするため","本の 重さを 表すため","本を かざるため"],
     correctIndex: 0,
     explanation: "本には、種類ごとに 分けるための 番号や シールが ついているよ。読みたい 本を 見つけやすくなるね。",
-      },
+  },
   {
     discoveryId: 'shop_cleaning',
     domain: 'clothing_life',
@@ -338,7 +338,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["服の よごれを 落とし、きれいに ととのえる","服を はさみで 切る","服を おもちゃに かえる"],
     correctIndex: 0,
     explanation: "クリーニング店では、服の 生地に 合った 方法で 洗ったり、アイロンを かけたりして きれいに するよ。",
-      },
+  },
   {
     discoveryId: 'shop_pharmacy',
     domain: 'self_life',
@@ -346,7 +346,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["大人や 薬剤師さんの 説明を 聞き、決められた 量を 守る","早く 治すために たくさん 飲む","友だちの 薬を もらって 飲む"],
     correctIndex: 0,
     explanation: "薬は、自分で 量を ふやしたり、友だちのものを 飲んだり してはいけないよ。大人や 薬剤師さんの 説明を 守ろう。",
-      },
+  },
   {
     discoveryId: 'shop_repair',
     domain: 'consumer_eco',
@@ -354,7 +354,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["長く 使えて、ごみを へらせる","ごみが ふえる","すぐに 新しい おもちゃに かわる"],
     correctIndex: 0,
     explanation: "直して 使うと、お気に入りの ものを 長く 使えるし、ごみも へらせるね。",
-      },
+  },
   {
     discoveryId: 'shop_gas_station',
     domain: 'community',
@@ -362,7 +362,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["車の よごれを 洗い落とす","車を 空に 飛ばす","ガソリンを 作る"],
     correctIndex: 0,
     explanation: "洗車機は、水や ブラシなどを 使って、車の よごれを 落とす 機械だよ。",
-      },
+  },
   {
     discoveryId: 'shop_petshop',
     domain: 'people',
@@ -370,7 +370,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["家族で 話し合い、最後まで 世話を する","あきたら 外に はなす","おなかが すいたときだけ 世話を する"],
     correctIndex: 0,
     explanation: "動物は 大切な 命だよ。ごはんや そうじ、病気のときの 世話まで、家族で 長く 責任を もとう。",
-      },
+  },
   {
     discoveryId: 'shop_bento',
     domain: 'food_life',
@@ -378,7 +378,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["ごはんや パン、肉や 魚、野菜などを 組み合わせる","あまい おかしだけに する","ごはんだけに する"],
     correctIndex: 0,
     explanation: "ごはんなどの 主食、肉や 魚などのおかず、野菜などを 組み合わせると、いろいろな 栄養を とれるよ。",
-      },
+  },
   {
     discoveryId: 'shop_wagashi',
     domain: 'food_life',
@@ -386,7 +386,7 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["季節の 花や 行事を お菓子で 楽しむため","毎週 名前を わすれるから","いつも 同じ 材料が ないから"],
     correctIndex: 0,
     explanation: "桜もちや お月見だんごのように、季節の 花や 行事に 合わせた お菓子が あるよ。",
-      },
+  },
   {
     discoveryId: 'culture_old_photo_board',
     domain: 'community',
@@ -394,5 +394,5 @@ export const WONDERS_V10_QUIZZES: QuizDef[] = [
     choices: ["道や 建物、人の 暮らしの かわり方","昔は 色が なかったこと","昔は 太陽が 二つ あったこと"],
     correctIndex: 0,
     explanation: "写真を くらべると、道や 建物、乗りものなどが どう かわったか 見つけられるよ。昔にも 色は あったんだ。",
-      },
+  },
 ];
