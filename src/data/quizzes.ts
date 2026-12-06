@@ -400,12 +400,7 @@ const BASE_QUIZZES: QuizDef[] = [
     choices: ["止まって、車や 自転車が 来ないか 左右を 見る","青に なったら すぐ 走り出す","前の 人だけを 見て わたる"],
     correctIndex: 0,
     explanation: "青信号でも、曲がってくる 車などが いることが あるよ。止まって 左右を たしかめよう。",
-    wrongReasons: [
-      '',
-      'あわてて 走り出すと、曲がってくる 車や 自転車に 気づきにくくて 危険だよ。',
-      'まえの 人が 渡っていても、自分の 目で 左右の 安全を たしかめることが 大切だよ。',
-    ],
-  },
+      },
   {
     discoveryId: 'town_river_gauge',
     domain: 'traffic_safety',
@@ -413,12 +408,7 @@ const BASE_QUIZZES: QuizDef[] = [
     choices: ["川に 近づかず、大人と 安全な 場所で 情報を 確かめる","川の ふちまで 見に行く","橋から 身を のり出す"],
     correctIndex: 0,
     explanation: "大雨の 川は 急に 水が 増えて 危険だよ。川には 近づかず、大人と 情報を 確かめよう。",
-    wrongReasons: [
-      '',
-      '雨で 川の ふちは すべりやすく、急な 増水に まきこまれる 危険が あるよ。',
-      '橋の上でも 身を のりだすと 転落の 危険が あるから、絶対に やめようね。',
-    ],
-  },
+      },
   {
     discoveryId: 'town_disaster_board',
     domain: 'traffic_safety',
@@ -426,12 +416,7 @@ const BASE_QUIZZES: QuizDef[] = [
     choices: ["安全な 場所で、警察官や お店の 人などに 助けを もとめる","一人で 知らない 道を 歩きつづける","車道の 真ん中に 出る"],
     correctIndex: 0,
     explanation: "一人で 動き回らず、近くの 警察官や お店の 人、駅員さんなどに 助けを もとめよう。",
-    wrongReasons: [
-      '',
-      'ひとりで 遠くへ 歩いてしまうと、探している おうちの 人と すれちがいやすく なるよ。',
-      '車道に 出るのは とても 危険！ 歩道や お店の 中など 安全な 場所に いようね。',
-    ],
-  },
+      },
   {
     discoveryId: 'town_home_extinguisher',
     domain: 'traffic_safety',
@@ -439,12 +424,7 @@ const BASE_QUIZZES: QuizDef[] = [
     choices: ["近くの 大人に 知らせ、安全な 場所へ はなれる","一人で 消火器を 使いに 行く","火の 近くで ようすを 見つづける"],
     correctIndex: 0,
     explanation: "子どもだけで 火を 消そうとしないでね。大人に 知らせ、安全な 場所へ はなれよう。",
-    wrongReasons: [
-      '',
-      '火や 煙は あっという間に 広がるよ。初期消火は 大人に まかせて 安全に 避難しよう！',
-      '火の そばは やけどや 煙の 危険が いっぱい！ すぐに 離れることが 大切だよ。',
-    ],
-  },
+      },
   {
     discoveryId: 'town_aed',
     domain: 'traffic_safety',
@@ -452,12 +432,7 @@ const BASE_QUIZZES: QuizDef[] = [
     choices: ["急に 倒れた 人の 命を 助けるため","おかしを 買うため","電車の 切符を 買うため"],
     correctIndex: 0,
     explanation: "AEDは、急に 倒れて 心臓が 正しく 動かなくなった 人を 助ける 機械だよ。倒れた 人を 見たら、すぐ 大人を よび、119ばんに 電話してもらおう。",
-    wrongReasons: [
-      '',
-      'AEDは 自動販売機ではなく、命を 救うための 医療機器なんだよ。',
-      '切符を 買うのは 券売機。AEDは ハートの マークが 目印の 救命装置だよ！',
-    ],
-  },
+      },
   {
     discoveryId: 'home_washbasin',
     domain: 'self_life',
@@ -465,12 +440,7 @@ const BASE_QUIZZES: QuizDef[] = [
     choices: ["せっけんで 手を ていねいに 洗う","手を 洗わずに 食べる","指先を 一秒だけ ぬらす"],
     correctIndex: 0,
     explanation: "手には 目に 見えない よごれが ついていることが あるよ。せっけんで ていねいに 洗おう。",
-    wrongReasons: [
-      '',
-      '洗わずに 食べると、手に ついた バイキンが 口に 入って おなかを こわすことが あるよ。',
-      '水で さっと ぬらすだけでは 汚れや バイキンが 落ちにくいんだ。せっけんで 洗おう！',
-    ],
-  },
+      },
   {
     discoveryId: 'home_fridge',
     domain: 'consumer_eco',
@@ -478,12 +448,7 @@ const BASE_QUIZZES: QuizDef[] = [
     choices: ["冷たい 空気が にげて、よけいに 電気を 使う","中が もっと 冷たくなる","食べものが ふえる"],
     correctIndex: 0,
     explanation: "冷蔵庫の ドアを 開けたままに すると、冷たい 空気が にげるよ。取り出す ものを 決めてから 開けよう。",
-    wrongReasons: [
-      '',
-      '開けたままにすると 外の 暖かい 空気が 入って、中が ぬるくなって しまうよ。',
-      '食べ物は 増えないけれど、ぬるくなると 傷みやすく なってしまうんだ。',
-    ],
-  },
+      },
   {
     discoveryId: 'home_light_switch',
     domain: 'consumer_eco',
@@ -491,12 +456,7 @@ const BASE_QUIZZES: QuizDef[] = [
     choices: ["消して、電気を 大切に 使う","一日中 つけたままに する","カーテンだけ 閉める"],
     correctIndex: 0,
     explanation: "使っていない 部屋の 電気を 消すと、むだな 電気を へらせるね。",
-    wrongReasons: [
-      '',
-      'だれも いないのに つけっぱなしだと、エネルギーが もったいないよ。',
-      'カーテンを 閉めても 電気は 使い続けて しまうんだ。スイッチを 消そう！',
-    ],
-  },
+      },
   {
     discoveryId: 'home_washing_machine',
     domain: 'clothing_life',
@@ -504,12 +464,7 @@ const BASE_QUIZZES: QuizDef[] = [
     choices: ["ポケットの 中と、服の 洗い方の 表示","服の 値段だけ","何も 見ずに 入れる"],
     correctIndex: 0,
     explanation: "ポケットの 中を たしかめ、服についている 洗濯表示を 見ると、服を 大切に 洗えるよ。",
-    wrongReasons: [
-      '',
-      '値段ではなく、水洗いできるか どうかの「洗濯表示」を 見るのが 大切だよ。',
-      'ティッシュが 入ったままだと、洗濯もの 全部が 紙くずだらけに なっちゃうよ！',
-    ],
-  },
+      },
   {
     discoveryId: 'home_outlet',
     domain: 'traffic_safety',
@@ -517,12 +472,7 @@ const BASE_QUIZZES: QuizDef[] = [
     choices: ["ぬれた 手で さわらず、プラグを 持って 抜く","ぬれた 手で さわる","コードを 引っぱって 抜く"],
     correctIndex: 0,
     explanation: "ぬれた 手で コンセントや プラグを さわると 危険だよ。抜くときは コードではなく、プラグを 持とう。",
-    wrongReasons: [
-      '',
-      'ぬれた 手で さわると 感電する 危険が あるから、かならず 手を ふいてからね！',
-      'コードを 引っ張ると 中の 導線が 傷んで、火事の 原因に なることが あるよ。',
-    ],
-  },
+      },
   {
     discoveryId: 'home_window',
     domain: 'housing_life',
@@ -530,12 +480,7 @@ const BASE_QUIZZES: QuizDef[] = [
     choices: ["窓を 2か所 開けて、風の 通り道を つくる","窓を ぜんぶ 閉める","窓を 一つも 開けない"],
     correctIndex: 0,
     explanation: "窓を 2か所 開けると、空気の 入り口と 出口が できて、風が 通りやすくなるよ。",
-    wrongReasons: [
-      '',
-      '閉めきったままだと、部屋の 空気が 入れ替わらないよ。',
-      '1か所だけだと 風が 通りにくいんだ。もう 1か所 開けると ぐんと 換気できるよ！',
-    ],
-  },
+      },
   {
     discoveryId: 'home_shoe_shelf',
     domain: 'self_life',
@@ -543,12 +488,7 @@ const BASE_QUIZZES: QuizDef[] = [
     choices: ["前の日に 持ちものを たしかめ、決まった 場所に そろえる","家を 出る 直前に さがす","何も たしかめずに 出る"],
     correctIndex: 0,
     explanation: "前の日に 持ちものを そろえておくと、朝 あわてずに すむね。",
-    wrongReasons: [
-      '',
-      '出発直前は あわててしまい、忘れ物や けがの 原因に なりやすいよ。',
-      '持ち物リストを 確認する 習慣を つけると、忘れ物が ぐっと 減るよ！',
-    ],
-  },
+      },
   {
     discoveryId: 'super_food_label',
     domain: 'food_life',
@@ -556,12 +496,7 @@ const BASE_QUIZZES: QuizDef[] = [
     choices: ["ちがう。消費期限は 安全に食べられる期限、賞味期限は おいしく食べられる目安","まったく 同じ 意味","どちらも 作った 日のこと"],
     correctIndex: 0,
     explanation: "どちらの 期限も、書いてある 保存方法を 守り、開ける前の 食品についての 目安だよ。消費期限は 傷みやすい 食品に、賞味期限は おいしさを 保てる 目安として 使われるよ。",
-    wrongReasons: [
-      '',
-      '似ているけれど 意味が ちがうんだ。食べ物を 安全に むだなく 食べるために 大事な 知識だよ！',
-      '作った 日は「製造年月日」。期限表示は 食べられる 目安を 教えてくれるよ！',
-    ],
-  },
+      },
   {
     discoveryId: 'super_price_tag',
     domain: 'consumer_eco',
@@ -569,12 +504,7 @@ const BASE_QUIZZES: QuizDef[] = [
     choices: ["入っている 量や 期限","絵の かわいさだけ","棚の 高さ"],
     correctIndex: 0,
     explanation: "値段だけでなく、入っている 量や 期限も くらべて、飲みきれるものを えらぼう。",
-    wrongReasons: [
-      '',
-      'パッケージも 楽しいけれど、内容量や 期限を 見ると お得さや 安心さが わかるよ！',
-      '棚の 高さは 関係ないよ。値札と 食品ラベルを よく 見て くらべようね！',
-    ],
-  },
+      },
   {
     discoveryId: 'super_register',
     domain: 'consumer_eco',
@@ -582,12 +512,7 @@ const BASE_QUIZZES: QuizDef[] = [
     choices: ["30円","20円","40円"],
     correctIndex: 0,
     explanation: "100円から 70円を 引くと 30円だよ。おつりを たしかめよう。",
-    wrongReasons: [
-      '',
-      '250円だと 150円と 足して 400円に なっちゃうよ。もういちど 500 − 150 を 計算してみよう！',
-      '450円だと 50円の 飲み物を 買ったときの おつりだよ。150円を 引いてみよう！',
-    ],
-  },
+      },
   {
     discoveryId: 'super_building',
     domain: 'consumer_eco',
@@ -595,12 +520,7 @@ const BASE_QUIZZES: QuizDef[] = [
     choices: ["30円","20円","40円"],
     correctIndex: 0,
     explanation: "10円が 3こで 30円だよ。お金を 数えて たしかめよう。",
-    wrongReasons: [
-      '',
-      '240円は リンゴ 2個分の 値段だよ。あと 1個分（120円）を 足してみよう！',
-      'ちょっと 多いみたい！ 100円が 3個で 300円、20円が 3個で 60円、合わせて いくらかな？',
-    ],
-  },
+      },
   {
     discoveryId: 'super_ecobag',
     domain: 'consumer_eco',
@@ -608,12 +528,7 @@ const BASE_QUIZZES: QuizDef[] = [
     choices: ["食べものを むだに すてることを へらせる","食べものが ふえる","ごみが ふえる"],
     correctIndex: 0,
     explanation: "食べきれる 量を えらぶと、まだ 食べられる 食品を すてることが へるよ。",
-    wrongReasons: [
-      '',
-      '必要な 分だけ 買うことは、お店にも 地球にも やさしい 行動なんだよ。',
-      '食べ残しが 減ると、ごみの 量も 減って 町の 負担も 軽くなるんだよ！',
-    ],
-  },
+      },
   {
     discoveryId: 'town_manhole',
     domain: 'community',
@@ -621,12 +536,7 @@ const BASE_QUIZZES: QuizDef[] = [
     choices: ["どの 向きでも 穴の 中に 落ちにくいから","四角より 色を ぬりやすいから","ボールの ように 転がして 遊ぶため"],
     correctIndex: 0,
     explanation: "丸い ふたは、向きを かえても 穴の 中に 落ちない 形なんだ。下で 点検する 人を 守る 工夫でも あるよ。",
-    wrongReasons: [
-      '',
-      '実は 作りやすさよりも「絶対に 落ちない 安全性」が いちばんの 理由なんだよ！',
-      '鉄で できていて とっても 重いので、遊ばずに 町の 設備として 観察しようね！',
-    ],
-  },
+      },
   {
     discoveryId: 'town_wheelchair_ramp',
     domain: 'people',
@@ -634,12 +544,7 @@ const BASE_QUIZZES: QuizDef[] = [
     choices: ["車いすや ベビーカーを 使う 人など","自転車で 速く 走りたい 人だけ","雨水を ためたい 人だけ"],
     correctIndex: 0,
     explanation: "スロープが あると、段差を のぼりにくい 人や ベビーカーを 使う 人も 通りやすくなるよ。",
-    wrongReasons: [
-      '',
-      'スロープは 歩く人や 車いすの 人のための 通路。スピードを 出すと とても 危険だよ！',
-      '雨水を ためる 場所ではなく、みんなの 移動を 助ける やさしい 工夫なんだよ！',
-    ],
-  },
+      },
   {
     discoveryId: 'town_garbage_truck',
     domain: 'consumer_eco',
@@ -647,12 +552,7 @@ const BASE_QUIZZES: QuizDef[] = [
     choices: ["資源として もう一度 使ったり、安全に 処理したりするため","ごみ袋を ふやすため","ごみ置き場を かざるため"],
     correctIndex: 0,
     explanation: "分けて 集めると、びんや かんなどを もう一度 資源として 使いやすくなるよ。分け方は 町の きまりを 見よう。",
-    wrongReasons: [
-      '',
-      'ごみ袋を 増やすのではなく、ごみを 減らして 資源を 活かすことが 目的だよ！',
-      '見た目のためではなく、リサイクルしやすく するための 大切な ルールなんだよ！',
-    ],
-  },
+      },
   {
     discoveryId: 'town_park_sandbox',
     domain: 'nature',
@@ -660,12 +560,7 @@ const BASE_QUIZZES: QuizDef[] = [
     choices: ["砂が くっつきやすくなり、山を 作りやすい","砂が 水に とけて なくなる","砂が 空に 浮かぶ"],
     correctIndex: 0,
     explanation: "少し 水を まぜると、砂の つぶが くっつきやすくなって、山や お城を 作りやすくなるよ。",
-    wrongReasons: [
-      '',
-      '塩や 砂糖と ちがって、砂は 水には とけないんだよ。',
-      '砂は 水より 重いので 浮かばないよ。水を 混ぜると ぎゅっと 固めやすく なるんだ！',
-    ],
-  },
+      },
   {
     discoveryId: 'town_park_fallen_leaves',
     domain: 'nature',
@@ -673,12 +568,7 @@ const BASE_QUIZZES: QuizDef[] = [
     choices: ["秋","夏","春"],
     correctIndex: 0,
     explanation: "秋には、葉を 落とす 木の 葉が 黄色や 赤に なって、地面に 落ちるよ。",
-    wrongReasons: [
-      '',
-      '夏は 緑の 葉っぱが おひさまの 光を たっぷり 浴びて 元気に 茂る 季節だよ！',
-      '春は あたらしい 若葉や 花が 芽ぶく 季節だよ。葉っぱが たくさん 落ちるのは どの 季節かな？',
-    ],
-  },
+      },
 ];
 
 export const QUIZZES: QuizDef[] = [...BASE_QUIZZES, ...WONDERS_V10_QUIZZES, ...V14_LIFE_QUIZZES, ...V15_LIFE_QUIZZES].map((q) => ({
