@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="pillowfort:mobile-ready">
+  <title>ナビたちのまち探検</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://www.gstatic.com/pillowfort/storage/v1.js" crossorigin="anonymous"></script><script src="https://www.gstatic.com/pillowfort/touch-gamepad/v1.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="game-root">
+    <canvas id="game-canvas"></canvas>
+
+    <div id="ui-layer">
+      <div id="hud-overlay" class="is-hidden"></div>
+      <div id="area-banner"></div>
+      <div id="celebration-toast" class="is-hidden"></div>
+      <div id="context-prompt" class="is-hidden"></div>
+      <div id="modal-overlay" class="is-hidden"></div>
+      <div id="title-overlay"></div>
+    </div>
+  </div>
+
+  <script src="dist/bundle.js"></script>
+</body>
+</html>
