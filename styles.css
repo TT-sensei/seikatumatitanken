@@ -3996,3 +3996,78 @@ rt {
   font-weight: 700;
   padding: 0 16px;
 }
+
+/* ================= Discovery Modal (detail): wide two-column layout ================= */
+/* Applies ONLY to the discovery detail popup (class .modal-discovery-detail).
+   The shared .modal-discovery / .modal-wide widths used by quiz, minigames,
+   missions and encyclopedia are intentionally left untouched. */
+.modal-discovery-detail {
+  width: min(1000px, 94vw);
+  padding: 22px 26px;
+}
+.modal-discovery-detail .discovery-body {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 20px;
+  align-items: start;
+  margin-bottom: 16px;
+}
+.modal-discovery-detail .discovery-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+/* Left column (title + summary) is usually shorter: centre it vertically
+   so it does not leave a large empty area under the text. */
+.modal-discovery-detail .discovery-col:first-child {
+  justify-content: center;
+}
+.modal-discovery-detail .discovery-banner {
+  font-size: 14px;
+}
+.modal-discovery-detail .discovery-header h2 {
+  font-size: 24px;
+}
+.modal-discovery-detail .discovery-badge-chip {
+  font-size: 13px;
+}
+.modal-discovery-detail .discovery-summary {
+  font-size: 18px;
+  line-height: 1.95;
+  margin-bottom: 0;
+}
+.modal-discovery-detail .discovery-trivia-box {
+  margin-bottom: 14px;
+}
+.modal-discovery-detail .trivia-label {
+  font-size: 13px;
+}
+.modal-discovery-detail .discovery-trivia-box p {
+  font-size: 16px;
+  line-height: 1.9;
+}
+.modal-discovery-detail .specialty-banner {
+  font-size: 15px;
+  line-height: 1.8;
+}
+.modal-discovery-detail .discovery-char-comment {
+  margin-bottom: 0;
+}
+.modal-discovery-detail .discovery-char-comment img {
+  height: 72px;
+}
+.modal-discovery-detail .comment-speaker {
+  font-size: 13px;
+}
+.modal-discovery-detail .discovery-char-comment p {
+  font-size: 16px;
+  line-height: 1.85;
+}
+.modal-discovery-detail #discovery-diagram-slot {
+  margin-bottom: 16px;
+}
+@media (max-width: 700px) {
+  .modal-discovery-detail .discovery-body {
+    grid-template-columns: 1fr;
+  }
+}

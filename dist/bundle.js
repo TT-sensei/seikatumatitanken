@@ -26320,29 +26320,35 @@ ${m}` : m;
           </div>
         ` : "";
       this.modalEl.innerHTML = furiHtml(`
-      <div class="modal-panel modal-discovery">
+      <div class="modal-panel modal-discovery modal-discovery-detail">
         <div class="discovery-banner ${isNew ? "is-new" : ""}">
           <span>${isNew ? "✨ あたらしい発見！ 発見ノートに とうろくされたよ" : "📖 もういちど かんさつしてみよう"}</span>
         </div>
         ${celebrationHtml}
-        <div class="discovery-header">
-          <div class="discovery-badge-chip">${catIcon} ${catLabel} ・ ${areaName}${domainBadge}</div>
-          <h2>${discovery.name}${quizCleared ? '<span class="quiz-cleared-pill">⭐ クイズクリア！</span>' : ""}${hasObservation ? '<span class="obs-done-pill">🎨 スケッチあり</span>' : ""}</h2>
-        </div>
-        <p class="discovery-summary">${discovery.summary}</p>
-        <div class="discovery-trivia-box">
-          <div class="trivia-label">💡 もっと しりたい！ 暮らしの知恵</div>
-          <p>${discovery.trivia}</p>
-        </div>
-        ${discovery.diagramId ? '<div id="discovery-diagram-slot"></div>' : ""}
-        ${isSpecialty ? `<div class="specialty-banner"><strong>✨ ${ch.name}の 得意分野（${ch.specialtyTheme}）アドバイス：</strong>${ch.specialtyTip}</div>` : ""}
-        <div class="discovery-char-comment" style="border-color:${ch.color}; background:${ch.bgTint}">
-          <img src="${ch.facePath}" alt="${ch.name}" />
-          <div>
-            <div class="comment-speaker" style="color:${ch.color}">${ch.name}のひとこと</div>
-            <p>「${discovery.comments[activeChar]}」</p>
+        <div class="discovery-body">
+          <div class="discovery-col">
+            <div class="discovery-header">
+              <div class="discovery-badge-chip">${catIcon} ${catLabel} ・ ${areaName}${domainBadge}</div>
+              <h2>${discovery.name}${quizCleared ? '<span class="quiz-cleared-pill">⭐ クイズクリア！</span>' : ""}${hasObservation ? '<span class="obs-done-pill">🎨 スケッチあり</span>' : ""}</h2>
+            </div>
+            <p class="discovery-summary">${discovery.summary}</p>
+          </div>
+          <div class="discovery-col">
+            <div class="discovery-trivia-box">
+              <div class="trivia-label">💡 もっと しりたい！ 暮らしの知恵</div>
+              <p>${discovery.trivia}</p>
+            </div>
+            ${isSpecialty ? `<div class="specialty-banner"><strong>✨ ${ch.name}の 得意分野（${ch.specialtyTheme}）アドバイス：</strong>${ch.specialtyTip}</div>` : ""}
+            <div class="discovery-char-comment" style="border-color:${ch.color}; background:${ch.bgTint}">
+              <img src="${ch.facePath}" alt="${ch.name}" />
+              <div>
+                <div class="comment-speaker" style="color:${ch.color}">${ch.name}のひとこと</div>
+                <p>「${discovery.comments[activeChar]}」</p>
+              </div>
+            </div>
           </div>
         </div>
+        ${discovery.diagramId ? '<div id="discovery-diagram-slot"></div>' : ""}
         <div class="discovery-footer-actions">
           ${mgMeta ? `<button class="btn-minigame-cta" id="btn-launch-mg" type="button">${mgMeta.icon} ${mgMeta.kind === "job" ? "おしごと体験へ！" : `${mgMeta.title}を体験！`}</button>` : ""}
           ${canObserve ? `<button class="btn-obs-cta" id="btn-open-obs-sketch" type="button">${hasObservation ? "🎨 かんさつ日記を みる・かく" : "🎨 かんさつ日記（スケッチ）"}</button>` : ""}
